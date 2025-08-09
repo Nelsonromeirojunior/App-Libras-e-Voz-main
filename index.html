@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./assests/CSS/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="icon" href="./assests/Imagem/Logo_Unilever_Blue.png" type="image/png">
+    <title>App Libras e Voz</title>
+</head>
+
+<body>
+    <header>
+        <img src="./assests/Imagem/Logo white transparent RGB.png" class='logoUnilever' alt="Logo Unilever">
+    </header>
+    <div class="container">
+        <h1 class="text-center title mb-4 fw-bold">APLICATIVO DE TRANSCRIÇÃO</h1>
+        <p class="text-muted text-center" id='output'>Fale algo para transcrever abaixo:</p>
+        <div id="translatedText"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script>
+        // Referências aos elementos da página
+        const output = document.getElementById('output');
+        const translatedText = document.getElementById('translatedText');
+
+        let recognition;
+
+        // Verificando suporte para reconhecimento de voz
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = false;
+            recognition.lang = 'pt-BR'; // Configurar para português brasileiro
+
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                output.value = transcript;
+                //translatedText.textContent = transcript; // Atualiza texto visível
+
+                let timetick = Math.floor(Date.now() / 1000)
+
+                translatedText.innerHTML = `<p class='' id='speach_${timetick}'>${transcript}</p>` + translatedText.innerHTML;
+
+                document.getElementById(`speach_${timetick}`).click()
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Erro no reconhecimento de voz:', event.error);
+            };
+
+            // Inicia automaticamente a transcrição ao carregar a página
+            recognition.start();
+        } else {
+            alert('Seu navegador não suporta a API Web Speech.');
+        }
+    </script>
+</body>
+
+</html>

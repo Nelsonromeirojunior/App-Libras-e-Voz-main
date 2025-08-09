@@ -1,0 +1,142 @@
+/* Reset e Estilos Base - Simplificado */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0f0e9a; /* Fallback */
+  background-image: url("../Imagem/fundo.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  min-block-size: 100vh;
+}
+
+/* Cabeçalho - Mais Limpo */
+header {
+  padding: 15px 10px;
+  text-align: center;
+  min-block-size: 100px;
+}
+
+.logoUnilever {
+  block-size: 80px;
+  inline-size: auto;
+  margin: 0 auto;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); /* Sutil sombra para contraste */
+}
+
+/* Container Principal - Mais Focado */
+.container {
+  max-inline-size: 900px;
+  inline-size: 90%;
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.95); /* Menos transparente para melhor legibilidade */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.title {
+  color: #0056b3; /* Azul mais vibrante */
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  margin-block-end: 15px;
+}
+
+/* Área de Texto - Prioridade Máxima */
+#translatedText {
+  background-color: #fff;
+  border: 2px solid #e0e0e0;
+  padding: 15px;
+  border-radius: 8px;
+  min-block-size: 200px;
+  color: #333; /* Texto mais escuro */
+  font-size: 1.1rem;
+  line-height: 1.5;
+  overflow-y: auto;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Mensagens de Voz - Destaque Imediato */
+#translatedText p {
+  background: #f0f8ff; /* Fundo azul claro */
+  padding: 12px;
+  border-inline-start: 4px solid #0056b3;
+  margin-block-end: 10px;
+  border-radius: 5px;
+  animation: fadeIn 0.2s ease-out; /* Animação sutil */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botão - Mais Acessível */
+#botao {
+  display: block;
+  inline-size: 160px;
+  block-size: 50px;
+  margin: 20px auto;
+  background-color: #00bfff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#botao:hover {
+  background-color: #009acd;
+  transform: scale(1.02); /* Efeito sutil ao passar o mouse */
+}
+
+/* Barra de Rolagem Personalizada */
+#translatedText::-webkit-scrollbar {
+  inline-size: 8px;
+}
+
+#translatedText::-webkit-scrollbar-thumb {
+  background: #0056b3;
+  border-radius: 4px;
+}
+
+/* Responsividade - Ajustes Finais */
+@media (max-width: 768px) {
+  .container {
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .logoUnilever {
+    block-size: 60px;
+  }
+
+  #translatedText {
+    min-block-size: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    inline-size: 95%;
+    margin-block-start: 15px;
+  }
+
+  .logoUnilever {
+    block-size: 50px;
+  }
+
+  #botao {
+    inline-size: 140px;
+    block-size: 45px;
+  }
+}
